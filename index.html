@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Optimization -->
+    <title>على مُكث | الخط الزمني التفاعلي لنزول القرآن الكريم وأحداث السيرة النبوية</title>
+    <meta name="description" content="عش سياق الآيات القرآنية وكأنها تنزل اليوم. تطبيق تفاعلي يعرض النص القرآني متزامناً مع أحداث السيرة النبوية الشريفة وفقاً لترتيب النزول الزمني على مدار 23 عاماً.">
+    <meta name="keywords" content="القرآن الكريم, السيرة النبوية, ترتيب النزول, العهد المكي, العهد المدني, غار حراء, الهجرة النبوية, أسباب النزول, غزوة بدر, صلح الحديبية">
+    <meta name="author" content="على مكث">
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="على مُكث | الخط الزمني التفاعلي لنزول القرآن وأحداث السيرة">
+    <meta property="og:description" content="تطبيق تفاعلي يعرض النص القرآني متزامناً مع أحداث السيرة النبوية الشريفة وفقاً لترتيب النزول الزمني.">
+    <meta property="og:type" content="website">
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Alexandria:wght@300;400;600;800&family=Cairo:wght@300;400;600;700;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="era-meccan">
+    <!-- Background Sparkles for Cosmic Feel -->
+    <div id="sparkles-container" class="sparkles-container"></div>
+
+    <!-- Main Wrapper -->
+    <div class="app-container">
+        
+        <!-- Premium Header -->
+        <header class="app-header">
+            <div class="header-overlay"></div>
+            <div class="header-content">
+                <div class="brand">
+                    <div class="logo-container">
+                        <i class="fa-solid fa-book-quran brand-icon"></i>
+                        <span class="logo-glow"></span>
+                    </div>
+                    <div class="brand-text">
+                        <h1 id="main-title">عَلى مُكْثٍ</h1>
+                        <p class="tagline">الخط الزمني التفاعلي لنزول القرآن الكريم وسياق أحداث السيرة النبوية</p>
+                    </div>
+                </div>
+                
+                <!-- Era Status Badge -->
+                <div class="era-status-card" id="era-status-badge">
+                    <span class="status-indicator animate-pulse"></span>
+                    <div class="status-info">
+                        <span class="status-label">منهاج النبوة</span>
+                        <span class="status-value" id="current-era-text">السيرة والوحي</span>
+                    </div>
+                    <div class="era-badge-icon" id="era-badge-icon">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <section class="stats-bar" id="stats-dashboard">
+            <div class="stat-item">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <div class="stat-details">
+                    <span class="stat-num" id="stat-years">23</span>
+                    <span class="stat-name">سنة من الوحي</span>
+                </div>
+            </div>
+            <div class="stat-item separator"></div>
+            <div class="stat-item">
+                <i class="fa-solid fa-kaaba"></i>
+                <div class="stat-details">
+                    <span class="stat-num" id="stat-meccan">13</span>
+                    <span class="stat-name">سنة مكية</span>
+                </div>
+            </div>
+            <div class="stat-item separator"></div>
+            <div class="stat-item">
+                <i class="fa-solid fa-mosque"></i>
+                <div class="stat-details">
+                    <span class="stat-num" id="stat-medinan">10</span>
+                    <span class="stat-name">سنوات مدنية</span>
+                </div>
+            </div>
+            <div class="stat-item separator"></div>
+            <div class="stat-item">
+                <i class="fa-solid fa-scroll"></i>
+                <div class="stat-details">
+                    <span class="stat-num" id="stat-events">10</span>
+                    <span class="stat-name">أحداث محورية</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Control Panel (Search, Filters, Sort) -->
+        <section class="controls-panel" id="controls-section">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="timeline-search" placeholder="ابحث في السيرة النبوية، الآيات القرآنية، أو المواقع..." aria-label="البحث في الخط الزمني">
+                <button id="clear-search-btn" class="clear-search-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="filters-wrapper">
+                <button class="filter-btn active" data-filter="all" id="filter-all-btn">
+                    <i class="fa-solid fa-list-ul"></i> جميع الأحداث
+                </button>
+                <button class="filter-btn" data-filter="Meccan" id="filter-meccan-btn">
+                    <i class="fa-solid fa-star-and-crescent"></i> العهد المكي
+                </button>
+                <button class="filter-btn" data-filter="Medinan" id="filter-medinan-btn">
+                    <i class="fa-solid fa-hands-holding-child"></i> العهد المدني
+                </button>
+            </div>
+        </section>
+
+        <!-- Horizontal Quick-Jump Navigation Timeline -->
+        <nav class="quick-jump-nav" id="quick-jump-bar">
+            <div class="nav-arrow left" id="jump-scroll-left"><i class="fa-solid fa-chevron-left"></i></div>
+            <div class="quick-jump-track" id="quick-jump-track">
+                <!-- Dynamically generated year buttons go here -->
+            </div>
+            <div class="nav-arrow right" id="jump-scroll-right"><i class="fa-solid fa-chevron-right"></i></div>
+        </nav>
+
+        <!-- Vertical Timeline Container -->
+        <main class="timeline-container" id="timeline-main-wrapper">
+            <div class="timeline-line" id="timeline-indicator-line">
+                <div class="timeline-progress" id="timeline-progress-bar"></div>
+            </div>
+            
+            <!-- Dynamic Cards Container -->
+            <div class="timeline-cards-track" id="timeline-cards-track">
+                <!-- Dynamically loaded timeline nodes will be inserted here by app.js -->
+                <div class="loading-state" id="loading-spinner">
+                    <div class="spinner-ring"></div>
+                    <p>جاري جلب خط النبوة والوحي...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Dynamic Quote / Tip Panel -->
+        <section class="quote-panel" id="quote-marquee">
+            <div class="quote-content">
+                <i class="fa-solid fa-quote-right quote-quote-icon"></i>
+                <p id="marquee-text">"وَقُرْآنًا فَرَقْنَاهُ لِتَقْرَأَهُ عَلَى النَّاسِ عَلَىٰ مُكْثٍ وَنَزَّلْنَاهُ تَنزِيلًا" [الإسراء: 106]</p>
+            </div>
+        </section>
+
+        <!-- Dynamic Detailed Details Overlay Sidebar/Modal -->
+        <div class="modal-overlay" id="details-modal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <div class="modal-title-group">
+                        <span class="modal-badge" id="modal-era-badge">العهد المكي</span>
+                        <h2 id="modal-event-title">نزول الوحي في غار حراء</h2>
+                        <h3 id="modal-event-subtitle">بداية البعثة والرسالة النبوية</h3>
+                    </div>
+                    <button class="modal-close" id="modal-close-btn" aria-label="إغلاق التفاصيل">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="modal-body" id="modal-scroll-container">
+                    
+                    <div class="modal-grid">
+                        <!-- Historical Narrative -->
+                        <div class="modal-section narrative-section">
+                            <h4 class="section-title"><i class="fa-solid fa-landmark"></i> السياق والحدث التاريخي</h4>
+                            <p class="narrative-text" id="modal-narrative-text">
+                                تفاصيل السيرة والقصة التاريخية...
+                            </p>
+                            <div class="meta-info-grid">
+                                <div class="meta-cell">
+                                    <span class="meta-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+                                    <span class="meta-label">المكان:</span>
+                                    <span class="meta-data" id="modal-location-text">غار حراء، مكة المكرمة</span>
+                                </div>
+                                <div class="meta-cell">
+                                    <span class="meta-icon"><i class="fa-solid fa-calendar-days"></i></span>
+                                    <span class="meta-label">التاريخ التقريبي:</span>
+                                    <span class="meta-data" id="modal-date-text">610 م (السنة الأولى للبعثة)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Holy Quran Text -->
+                        <div class="modal-section quranic-section">
+                            <h4 class="section-title sacred-title"><i class="fa-solid fa-book-quran"></i> النص القرآني المقدس</h4>
+                            <div class="quranic-ornamental-frame">
+                                <div class="surah-header-badge">
+                                    <span>سورة <strong id="modal-surah-name">العلق</strong> (<span id="modal-ayah-range">1-5</span>)</span>
+                                </div>
+                                <div class="quranic-verses-content text-center" id="modal-verses-content" dir="rtl">
+                                    <!-- Calligraphic verses dynamically loaded here -->
+                                </div>
+                                <div class="quranic-footer-frame">
+                                    <button class="sacred-action-btn" id="modal-play-verses-btn">
+                                        <i class="fa-solid fa-play"></i> استمع للتلاوة بصوت العفاسي
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Revelation Cause & Wisdom -->
+                    <div class="modal-section wisdom-section">
+                        <h4 class="section-title"><i class="fa-solid fa-feather-pointed"></i> سبب النزول والحكمة الروحية</h4>
+                        <div class="wisdom-card">
+                            <p class="wisdom-text" id="modal-wisdom-text">
+                                بيان الحكمة ودلالة الآيات وسبب نزولها في هذا الموقف تحديداً...
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Floating Audio Player -->
+        <div class="floating-audio-player" id="floating-audio-player">
+            <div class="player-wrapper">
+                
+                <!-- Currently Playing Details -->
+                <div class="player-details">
+                    <div class="player-disc" id="player-disc">
+                        <i class="fa-solid fa-compact-disc"></i>
+                    </div>
+                    <div class="player-titles">
+                        <h4 id="player-surah-title">سورة العلق</h4>
+                        <p id="player-ayah-range">الآيات 1-5</p>
+                    </div>
+                </div>
+
+                <!-- Playback Controls -->
+                <div class="player-controls-group">
+                    <button class="control-btn" id="player-prev-btn" title="الحدث السابق"><i class="fa-solid fa-backward-step"></i></button>
+                    <button class="control-btn play-pause-btn" id="player-play-btn" title="تشغيل / إيقاف"><i class="fa-solid fa-play"></i></button>
+                    <button class="control-btn" id="player-next-btn" title="الحدث التالي"><i class="fa-solid fa-forward-step"></i></button>
+                </div>
+
+                <!-- Custom Progress Bar -->
+                <div class="player-progress-area">
+                    <span class="player-time" id="player-current-time">00:00</span>
+                    <div class="player-slider-container" id="player-progress-container">
+                        <div class="player-progress-bar" id="player-progress-bar-fill"></div>
+                        <div class="player-handle" id="player-progress-handle"></div>
+                    </div>
+                    <span class="player-time" id="player-duration">00:00</span>
+                </div>
+
+                <!-- CSS-Animated Audio Wave Visualizer -->
+                <div class="audio-wave-visualizer" id="wave-visualizer">
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                    <span class="wave-bar"></span>
+                </div>
+
+                <!-- Player Actions (Close/Mute/Speed) -->
+                <div class="player-actions">
+                    <div class="speed-control">
+                        <button class="action-btn" id="player-speed-btn" title="سرعة التشغيل">1.0x</button>
+                    </div>
+                    <button class="action-btn" id="player-mute-btn" title="كتم الصوت"><i class="fa-solid fa-volume-high"></i></button>
+                    <button class="action-btn close-player" id="player-close-btn" title="إغلاق المشغل"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Hidden Audio Element -->
+        <audio id="global-audio-element" src=""></audio>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>برنامج <strong>عَلى مُكْثٍ</strong> - مشروع قرآني تفاعلي مفتوح المصدر لربط النص القرآني بالسيرة العطرة.</p>
+            <p class="footer-sub">تنبيه: الترتيب الزمني للسور يعتمد على الروايات التاريخية المشهورة لتقريب الفهم والتدبر، ولا يغني عن دراسة كتب التفسير المعتمدة.</p>
+            <p class="copyright">&copy; 2026 - جميع الحقوق محفوظة لخدمة كتاب الله وسيرة نبيه ﷺ</p>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

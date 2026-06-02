@@ -1,0 +1,2096 @@
+/* ==========================================================================
+   "على مُكث" Style Design System
+   Vanila CSS - State-of-the-Art Islamic Chronology UI
+   ========================================================================== */
+
+/* Importing Core Typography */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Alexandria:wght@300;400;600;800&family=Cairo:wght@300;400;600;700;900&family=Scheherazade+New:wght@400;700&display=swap');
+
+/* Dynamic Theme Tokens */
+:root {
+    --transition-speed: 0.5s;
+    --transition-curve: cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Common UI Colors */
+    --gold: hsl(45, 85%, 52%);
+    --gold-glow: hsla(45, 85%, 52%, 0.4);
+    --gold-dark: hsl(40, 70%, 40%);
+    --white: #ffffff;
+    --black: #0b0d12;
+    
+    /* MECCAN ERA - Starry Cosmic Night Palette */
+    --mec-bg-gradient: linear-gradient(135deg, hsl(230, 45%, 8%) 0%, hsl(244, 48%, 12%) 50%, hsl(265, 45%, 10%) 100%);
+    --mec-card-bg: hsla(240, 30%, 15%, 0.65);
+    --mec-card-border: hsla(250, 40%, 30%, 0.4);
+    --mec-text-primary: hsl(210, 20%, 95%);
+    --mec-text-secondary: hsl(220, 15%, 75%);
+    --mec-accent: hsl(260, 85%, 70%);
+    --mec-accent-glow: hsla(260, 85%, 70%, 0.3);
+    --mec-glow-shadow: 0 10px 30px -10px hsla(260, 85%, 70%, 0.25);
+    --mec-line: hsla(250, 40%, 50%, 0.3);
+    --mec-line-progress: hsl(260, 85%, 70%);
+    
+    /* MEDINAN ERA - Serene Oasis Light Palette */
+    --med-bg-gradient: linear-gradient(135deg, hsl(140, 20%, 94%) 0%, hsl(155, 25%, 91%) 50%, hsl(170, 20%, 93%) 100%);
+    --med-card-bg: hsla(150, 25%, 98%, 0.85);
+    --med-card-border: hsla(150, 20%, 80%, 0.6);
+    --med-text-primary: hsl(160, 40%, 15%);
+    --med-text-secondary: hsl(160, 15%, 40%);
+    --med-accent: hsl(150, 70%, 25%);
+    --med-accent-glow: hsla(150, 70%, 25%, 0.15);
+    --med-glow-shadow: 0 10px 30px -10px hsla(150, 70%, 25%, 0.15);
+    --med-line: hsla(150, 20%, 75%, 0.5);
+    --med-line-progress: hsl(150, 70%, 25%);
+}
+
+/* ==========================================================================
+   Body Theme Transitions
+   ========================================================================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', 'Alexandria', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    transition: background var(--transition-speed) var(--transition-curve), 
+                color var(--transition-speed) var(--transition-curve);
+}
+
+/* Theme morphing classes applied to body */
+body.era-meccan {
+    background: var(--mec-bg-gradient);
+    color: var(--mec-text-primary);
+}
+
+body.era-medinan {
+    background: var(--med-bg-gradient);
+    color: var(--med-text-primary);
+}
+
+/* Starry particles background for Meccan phase */
+.sparkles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+    transition: opacity var(--transition-speed) ease;
+}
+
+body.era-medinan .sparkles-container {
+    opacity: 0; /* Hide stars in Medinan day theme */
+}
+
+.sparkle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: sparkle-float 8s infinite ease-in-out;
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   Common Utilities & Scrollbar Styling
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    outline: none;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body.era-meccan ::-webkit-scrollbar-thumb {
+    background: var(--mec-card-border);
+    border-radius: 4px;
+}
+
+body.era-medinan ::-webkit-scrollbar-thumb {
+    background: var(--med-card-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+.app-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   Header and Branding Section
+   ========================================================================== */
+.app-header {
+    position: relative;
+    padding: 50px 30px;
+    border-radius: 24px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all var(--transition-speed) var(--transition-curve);
+    box-shadow: 0 10px 40px -15px rgba(0, 0, 0, 0.3);
+}
+
+body.era-meccan .app-header {
+    background: hsla(240, 30%, 15%, 0.4);
+    border: 1px solid var(--mec-card-border);
+    backdrop-filter: blur(15px);
+}
+
+body.era-medinan .app-header {
+    background: hsla(150, 25%, 98%, 0.6);
+    border: 1px solid var(--med-card-border);
+    backdrop-filter: blur(15px);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    z-index: 2;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-container {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    transition: all 0.4s ease;
+}
+
+body.era-meccan .logo-container {
+    background: radial-gradient(circle, var(--mec-accent) 0%, transparent 70%);
+    color: var(--gold);
+    border: 2px dashed var(--gold);
+    box-shadow: 0 0 20px var(--gold-glow);
+}
+
+body.era-medinan .logo-container {
+    background: radial-gradient(circle, var(--med-accent) 0%, transparent 70%);
+    color: var(--white);
+    border: 2px dashed var(--med-accent);
+    box-shadow: 0 0 20px var(--med-accent-glow);
+    background-color: var(--med-accent);
+}
+
+.brand-icon {
+    z-index: 2;
+    animation: floating-logo 4s ease-in-out infinite;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-family: 'Amiri', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.era-meccan .brand-text h1 {
+    color: var(--gold);
+}
+
+body.era-medinan .brand-text h1 {
+    color: var(--med-accent);
+}
+
+.brand-text .tagline {
+    margin: 5px 0 0 0;
+    font-size: 0.95rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+body.era-meccan .brand-text .tagline {
+    color: var(--mec-text-secondary);
+}
+
+body.era-medinan .brand-text .tagline {
+    color: var(--med-text-secondary);
+}
+
+/* Era Status Badge Card */
+.era-status-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: all 0.5s ease;
+    border: 1px solid transparent;
+}
+
+body.era-meccan .era-status-card {
+    background: rgba(13, 15, 24, 0.6);
+    border-color: var(--mec-accent);
+    color: var(--mec-text-primary);
+    box-shadow: 0 0 15px var(--mec-accent-glow);
+}
+
+body.era-medinan .era-status-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--med-accent);
+    color: var(--med-text-primary);
+    box-shadow: 0 0 15px var(--med-accent-glow);
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+body.era-meccan .status-indicator {
+    background-color: var(--mec-accent);
+    box-shadow: 0 0 10px var(--mec-accent);
+}
+
+body.era-medinan .status-indicator {
+    background-color: var(--med-accent);
+    box-shadow: 0 0 10px var(--med-accent);
+}
+
+.status-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-label {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.status-value {
+    font-weight: 700;
+}
+
+.era-badge-icon {
+    font-size: 1.2rem;
+}
+
+body.era-meccan .era-badge-icon {
+    color: var(--gold);
+}
+
+body.era-medinan .era-badge-icon {
+    color: var(--med-accent);
+}
+
+/* ==========================================================================
+   Stats Dashboard Bar
+   ========================================================================== */
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(7, auto);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: all var(--transition-speed) var(--transition-curve);
+}
+
+body.era-meccan .stats-bar {
+    background: var(--mec-card-bg);
+    border: 1px solid var(--mec-card-border);
+}
+
+body.era-medinan .stats-bar {
+    background: var(--med-card-bg);
+    border: 1px solid var(--med-card-border);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 5px 25px;
+    transition: transform 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-3px);
+}
+
+.stat-item i {
+    font-size: 1.8rem;
+}
+
+body.era-meccan .stat-item i {
+    color: var(--mec-accent);
+}
+
+body.era-medinan .stat-item i {
+    color: var(--med-accent);
+}
+
+.stat-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+body.era-meccan .stat-num {
+    color: var(--gold);
+}
+
+body.era-medinan .stat-num {
+    color: var(--med-text-primary);
+}
+
+.stat-name {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.stat-item.separator {
+    width: 1px;
+    height: 35px;
+    padding: 0;
+}
+
+body.era-meccan .stat-item.separator {
+    background-color: var(--mec-card-border);
+}
+
+body.era-medinan .stat-item.separator {
+    background-color: var(--med-card-border);
+}
+
+/* ==========================================================================
+   Controls Panel (Search, Filters, Sort)
+   ========================================================================== */
+.controls-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 320px;
+}
+
+.search-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 16px 50px 16px 20px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+body.era-meccan .search-wrapper input {
+    background: var(--mec-card-bg);
+    border-color: var(--mec-card-border);
+    color: var(--mec-text-primary);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+body.era-meccan .search-wrapper input:focus {
+    border-color: var(--mec-accent);
+    box-shadow: 0 0 15px var(--mec-accent-glow);
+}
+
+body.era-medinan .search-wrapper input {
+    background: var(--med-card-bg);
+    border-color: var(--med-card-border);
+    color: var(--med-text-primary);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+body.era-medinan .search-wrapper input:focus {
+    border-color: var(--med-accent);
+    box-shadow: 0 0 15px var(--med-accent-glow);
+}
+
+.clear-search-btn {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: inherit;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.clear-search-btn:hover {
+    opacity: 1;
+}
+
+/* Category Filters */
+.filters-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 12px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.era-meccan .filter-btn {
+    background: var(--mec-card-bg);
+    border-color: var(--mec-card-border);
+    color: var(--mec-text-secondary);
+}
+
+body.era-meccan .filter-btn:hover {
+    color: var(--mec-text-primary);
+    border-color: var(--mec-accent);
+}
+
+body.era-meccan .filter-btn.active {
+    background: var(--mec-accent);
+    color: var(--white);
+    box-shadow: 0 4px 15px var(--mec-accent-glow);
+}
+
+body.era-medinan .filter-btn {
+    background: var(--med-card-bg);
+    border-color: var(--med-card-border);
+    color: var(--med-text-secondary);
+}
+
+body.era-medinan .filter-btn:hover {
+    color: var(--med-text-primary);
+    border-color: var(--med-accent);
+}
+
+body.era-medinan .filter-btn.active {
+    background: var(--med-accent);
+    color: var(--white);
+    box-shadow: 0 4px 15px var(--med-accent-glow);
+}
+
+/* Sorting Wrapper */
+.sort-btn {
+    padding: 12px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+body.era-meccan .sort-btn {
+    background: var(--mec-card-bg);
+    border-color: var(--mec-card-border);
+    color: var(--mec-text-secondary);
+}
+
+body.era-meccan .sort-btn:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+body.era-medinan .sort-btn {
+    background: var(--med-card-bg);
+    border-color: var(--med-card-border);
+    color: var(--med-text-secondary);
+}
+
+body.era-medinan .sort-btn:hover {
+    color: var(--med-accent);
+    border-color: var(--med-accent);
+}
+
+/* ==========================================================================
+   Horizontal Quick-Jump Scrollbar Nav
+   ========================================================================== */
+.quick-jump-nav {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 10px 0;
+    margin-bottom: 40px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+body.era-meccan .quick-jump-nav {
+    background: rgba(13, 15, 24, 0.4);
+    border: 1px solid var(--mec-card-border);
+}
+
+body.era-medinan .quick-jump-nav {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--med-card-border);
+}
+
+.quick-jump-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 12px;
+    padding: 10px 50px;
+    width: 100%;
+    scrollbar-width: none; /* Hide standard Firefox scrollbar */
+}
+
+.quick-jump-track::-webkit-scrollbar {
+    display: none; /* Hide Chrome/Safari scrollbar */
+}
+
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+body.era-meccan .nav-arrow {
+    background: linear-gradient(90deg, rgba(13,15,24,0.9) 0%, rgba(13,15,24,0) 100%);
+    color: var(--mec-text-secondary);
+}
+
+.nav-arrow.left {
+    left: 0;
+}
+
+.nav-arrow.right {
+    right: 0;
+}
+
+body.era-meccan .nav-arrow.right {
+    background: linear-gradient(270deg, rgba(13,15,24,0.9) 0%, rgba(13,15,24,0) 100%);
+}
+
+body.era-medinan .nav-arrow {
+    background: linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%);
+    color: var(--med-text-secondary);
+}
+
+body.era-medinan .nav-arrow.right {
+    background: linear-gradient(270deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%);
+}
+
+.nav-arrow:hover {
+    color: var(--gold);
+}
+
+.jump-node {
+    flex: 0 0 auto;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+body.era-meccan .jump-node {
+    background: var(--mec-card-bg);
+    border-color: var(--mec-card-border);
+    color: var(--mec-text-secondary);
+}
+
+body.era-meccan .jump-node:hover {
+    color: var(--mec-text-primary);
+    border-color: var(--mec-accent);
+}
+
+body.era-meccan .jump-node.active {
+    background: var(--mec-accent);
+    color: var(--white);
+    border-color: var(--mec-accent);
+    box-shadow: 0 0 12px var(--mec-accent-glow);
+}
+
+body.era-medinan .jump-node {
+    background: var(--med-card-bg);
+    border-color: var(--med-card-border);
+    color: var(--med-text-secondary);
+}
+
+body.era-medinan .jump-node:hover {
+    color: var(--med-text-primary);
+    border-color: var(--med-accent);
+}
+
+body.era-medinan .jump-node.active {
+    background: var(--med-accent);
+    color: var(--white);
+    border-color: var(--med-accent);
+    box-shadow: 0 0 12px var(--med-accent-glow);
+}
+
+.jump-year {
+    font-size: 0.85rem;
+}
+
+.jump-lbl {
+    font-size: 0.65rem;
+    opacity: 0.7;
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   Central Timeline Structure
+   ========================================================================== */
+.timeline-container {
+    position: relative;
+    padding: 40px 0;
+    margin: 0 auto;
+}
+
+/* Center Line */
+.timeline-line {
+    position: absolute;
+    right: 50%;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 2px;
+    transform: translateX(50%);
+    z-index: 1;
+}
+
+body.era-meccan .timeline-line {
+    background-color: var(--mec-line);
+}
+
+body.era-medinan .timeline-line {
+    background-color: var(--med-line);
+}
+
+/* Dynamic Line Progress Scroll-linked */
+.timeline-progress {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 0%;
+    border-radius: 2px;
+    transition: height 0.1s linear;
+}
+
+body.era-meccan .timeline-progress {
+    background: var(--mec-line-progress);
+    box-shadow: 0 0 10px var(--mec-line-progress);
+}
+
+body.era-medinan .timeline-progress {
+    background: var(--med-line-progress);
+    box-shadow: 0 0 10px var(--med-line-progress);
+}
+
+.timeline-cards-track {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ==========================================================================
+   Timeline Node Elements (Cards & Markers)
+   ========================================================================== */
+.timeline-node {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    align-items: center;
+    position: relative;
+    opacity: 0.2;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.timeline-node.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Node Dot / Marker */
+.timeline-marker {
+    grid-column: 2;
+    justify-self: center;
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    z-index: 3;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body.era-meccan .timeline-marker {
+    background: var(--mec-card-bg);
+    border: 4px solid var(--mec-accent);
+    box-shadow: 0 0 10px var(--mec-accent-glow);
+}
+
+body.era-medinan .timeline-marker {
+    background: var(--med-card-bg);
+    border: 4px solid var(--med-accent);
+    box-shadow: 0 0 10px var(--med-accent-glow);
+}
+
+/* Active node marker on scroll */
+.timeline-node.active .timeline-marker {
+    transform: scale(1.3);
+}
+
+body.era-meccan .timeline-node.active .timeline-marker {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px var(--gold);
+    background-color: var(--gold);
+}
+
+body.era-medinan .timeline-node.active .timeline-marker {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px var(--gold);
+    background-color: var(--gold);
+}
+
+/* Pulse glow wave behind active marker */
+.timeline-marker::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s ease;
+}
+
+.timeline-node.active .timeline-marker::after {
+    animation: marker-pulse 1.8s infinite;
+}
+
+/* Timeline Cards */
+.timeline-card {
+    grid-column: 1; /* Default left column */
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    transition: all 0.4s var(--transition-curve);
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+/* Alternate positioning (Odd cards to right side) */
+.timeline-node.right-node .timeline-card {
+    grid-column: 3;
+}
+
+/* Hover scales and glows */
+.timeline-card:hover {
+    transform: translateY(-8px);
+}
+
+body.era-meccan .timeline-card {
+    background: var(--mec-card-bg);
+    border: 1px solid var(--mec-card-border);
+    backdrop-filter: blur(10px);
+}
+
+body.era-meccan .timeline-card:hover {
+    border-color: var(--mec-accent);
+    box-shadow: var(--mec-glow-shadow);
+}
+
+body.era-medinan .timeline-card {
+    background: var(--med-card-bg);
+    border: 1px solid var(--med-card-border);
+    backdrop-filter: blur(10px);
+}
+
+body.era-medinan .timeline-card:hover {
+    border-color: var(--med-accent);
+    box-shadow: var(--med-glow-shadow);
+}
+
+/* Timeline Card Header */
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.card-era-badge {
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.era-meccan .card-era-badge {
+    background: rgba(137, 80, 252, 0.2);
+    color: hsl(260, 85%, 75%);
+    border: 1px solid hsla(260, 85%, 75%, 0.25);
+}
+
+body.era-medinan .card-era-badge {
+    background: rgba(46, 117, 89, 0.15);
+    color: var(--med-accent);
+    border: 1px solid rgba(46, 117, 89, 0.25);
+}
+
+.card-date-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.9;
+}
+
+body.era-meccan .card-date-badge {
+    color: var(--gold);
+}
+
+body.era-medinan .card-date-badge {
+    color: var(--med-accent);
+}
+
+/* Card Body Content */
+.card-body h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.card-body .subtitle {
+    margin: 0 0 15px 0;
+    font-size: 0.9rem;
+    font-weight: 300;
+    opacity: 0.8;
+}
+
+.card-body .description {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+    opacity: 0.9;
+}
+
+/* Card Quran Integration Preview Box */
+.card-quran-preview {
+    border-radius: 12px;
+    padding: 18px;
+    position: relative;
+    border: 1px dashed transparent;
+    transition: all 0.3s ease;
+}
+
+body.era-meccan .card-quran-preview {
+    background: rgba(0,0,0,0.2);
+    border-color: rgba(255,255,255,0.08);
+}
+
+body.era-medinan .card-quran-preview {
+    background: rgba(255,255,255,0.6);
+    border-color: rgba(0,0,0,0.06);
+}
+
+.quran-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+    opacity: 0.85;
+}
+
+.quran-label {
+    font-weight: 700;
+}
+
+body.era-meccan .quran-label {
+    color: var(--gold);
+}
+
+body.era-medinan .quran-label {
+    color: var(--med-accent);
+}
+
+.quran-surah-tag {
+    font-family: 'Amiri', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Visual Sacred Text Styling */
+.sacred-preview-text {
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    text-align: center;
+    margin: 0 0 10px 0;
+    word-spacing: 2px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+body.era-meccan .sacred-preview-text {
+    color: var(--mec-text-primary);
+}
+
+body.era-medinan .sacred-preview-text {
+    color: hsl(160, 40%, 12%);
+}
+
+.card-action-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.card-action-btn {
+    background: transparent;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: inherit;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.card-action-btn:hover {
+    opacity: 1;
+}
+
+body.era-meccan .card-action-btn:hover {
+    color: var(--mec-accent);
+}
+
+body.era-medinan .card-action-btn:hover {
+    color: var(--med-accent);
+}
+
+/* Card Meta Details (Location/Icon) */
+.card-location {
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.75;
+}
+
+/* Timeline Cards Loading / Empty States */
+.loading-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.spinner-ring {
+    width: 50px;
+    height: 50px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    animation: spinner-spin 1.2s infinite linear;
+}
+
+body.era-meccan .spinner-ring {
+    border-top-color: var(--mec-accent);
+    border-bottom-color: var(--gold);
+}
+
+body.era-medinan .spinner-ring {
+    border-top-color: var(--med-accent);
+    border-bottom-color: var(--gold);
+}
+
+.loading-state p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.empty-state-container {
+    text-align: center;
+    padding: 50px 20px;
+    border-radius: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+body.era-meccan .empty-state-container {
+    background: var(--mec-card-bg);
+    border: 1px dashed var(--mec-card-border);
+}
+
+body.era-medinan .empty-state-container {
+    background: var(--med-card-bg);
+    border: 1px dashed var(--med-card-border);
+}
+
+.empty-state-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    opacity: 0.7;
+}
+
+.empty-state-container h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+.empty-state-container p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* ==========================================================================
+   Detailed Overlay Sidebar Modal Drawer
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    width: 90%;
+    max-width: 1000px;
+    max-height: 85vh;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+    overflow: hidden;
+}
+
+.modal-overlay.active .modal-card {
+    transform: scale(1) translateY(0);
+}
+
+body.era-meccan .modal-card {
+    background: hsla(240, 35%, 12%, 0.95);
+    border: 1px solid var(--mec-card-border);
+    color: var(--mec-text-primary);
+}
+
+body.era-medinan .modal-card {
+    background: hsla(150, 25%, 98%, 0.97);
+    border: 1px solid var(--med-card-border);
+    color: var(--med-text-primary);
+}
+
+/* Modal Header */
+.modal-header {
+    padding: 25px 35px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-bottom: 1px solid transparent;
+}
+
+body.era-meccan .modal-header {
+    border-color: var(--mec-card-border);
+}
+
+body.era-medinan .modal-header {
+    border-color: var(--med-card-border);
+}
+
+.modal-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.modal-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    align-self: flex-start;
+}
+
+body.era-meccan .modal-badge {
+    background: rgba(137, 80, 252, 0.2);
+    color: hsl(260, 85%, 75%);
+}
+
+body.era-medinan .modal-badge {
+    background: rgba(46, 117, 89, 0.15);
+    color: var(--med-accent);
+}
+
+.modal-header h2 {
+    margin: 5px 0 0 0;
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 300;
+    opacity: 0.8;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    padding: 5px;
+}
+
+.modal-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 35px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.modal-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.section-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid transparent;
+}
+
+body.era-meccan .section-title {
+    color: var(--mec-accent);
+    border-color: hsla(260, 85%, 70%, 0.15);
+}
+
+body.era-medinan .section-title {
+    color: var(--med-accent);
+    border-color: hsla(150, 70%, 25%, 0.15);
+}
+
+.narrative-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+    opacity: 0.95;
+    text-align: justify;
+}
+
+/* Metadata Cell Grids */
+.meta-info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.meta-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 12px;
+}
+
+body.era-meccan .meta-cell {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--mec-card-border);
+}
+
+body.era-medinan .meta-cell {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--med-card-border);
+}
+
+.meta-icon {
+    font-size: 1.1rem;
+}
+
+body.era-meccan .meta-icon {
+    color: var(--gold);
+}
+
+body.era-medinan .meta-icon {
+    color: var(--med-accent);
+}
+
+.meta-label {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.meta-data {
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+/* Quranic Calligraphy Frame in Modal */
+.quranic-ornamental-frame {
+    border-radius: 16px;
+    padding: 25px;
+    position: relative;
+    border: 2px solid transparent;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+body.era-meccan .quranic-ornamental-frame {
+    background: linear-gradient(to bottom, #191630, #131024);
+    border-color: var(--mec-card-border);
+}
+
+body.era-medinan .quranic-ornamental-frame {
+    background: linear-gradient(to bottom, #f9fbf9, #edf1ed);
+    border-color: var(--med-card-border);
+}
+
+.surah-header-badge {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.surah-header-badge span {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    padding: 8px 20px;
+    border-radius: 30px;
+    display: inline-block;
+    border: 1px solid transparent;
+}
+
+body.era-meccan .surah-header-badge span {
+    background: rgba(13,15,24,0.6);
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+body.era-medinan .surah-header-badge span {
+    background: rgba(255,255,255,0.9);
+    border-color: var(--med-accent);
+    color: var(--med-accent);
+}
+
+.quranic-verses-content {
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    font-size: 1.8rem;
+    line-height: 2.3;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+body.era-meccan .quranic-verses-content {
+    color: var(--mec-text-primary);
+}
+
+body.era-medinan .quranic-verses-content {
+    color: hsl(160, 40%, 10%);
+}
+
+.ayah-num-badge {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 8px;
+    border: 1px solid transparent;
+}
+
+body.era-meccan .ayah-num-badge {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212, 163, 89, 0.1);
+}
+
+body.era-medinan .ayah-num-badge {
+    border-color: var(--med-accent);
+    color: var(--med-accent);
+    background: rgba(46, 117, 89, 0.1);
+}
+
+.quranic-footer-frame {
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid transparent;
+    padding-top: 15px;
+}
+
+body.era-meccan .quranic-footer-frame {
+    border-color: rgba(255,255,255,0.05);
+}
+
+body.era-medinan .quranic-footer-frame {
+    border-color: rgba(0,0,0,0.05);
+}
+
+.sacred-action-btn {
+    background: var(--gold);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 163, 89, 0.3);
+}
+
+.sacred-action-btn:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.4);
+}
+
+/* Revelation Wisdom Frame */
+.wisdom-card {
+    padding: 20px 25px;
+    border-radius: 16px;
+    border-right: 5px solid transparent;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+body.era-meccan .wisdom-card {
+    background: rgba(0,0,0,0.2);
+    border-right-color: var(--gold);
+    color: var(--mec-text-secondary);
+}
+
+body.era-medinan .wisdom-card {
+    background: rgba(255,255,255,0.5);
+    border-right-color: var(--med-accent);
+    color: var(--med-text-secondary);
+}
+
+/* ==========================================================================
+   Premium Floating Custom Audio Player
+   ========================================================================== */
+.floating-audio-player {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    width: 90%;
+    max-width: 850px;
+    border-radius: 50px;
+    z-index: 90;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+    overflow: hidden;
+}
+
+.floating-audio-player.active {
+    transform: translateX(-50%) translateY(0);
+}
+
+.player-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 25px 12px 15px;
+    gap: 20px;
+    backdrop-filter: blur(20px);
+}
+
+body.era-meccan .player-wrapper {
+    background: hsla(240, 30%, 15%, 0.85);
+    border: 1px solid var(--mec-card-border);
+    color: var(--mec-text-primary);
+}
+
+body.era-medinan .player-wrapper {
+    background: hsla(150, 25%, 98%, 0.9);
+    border: 1px solid var(--med-card-border);
+    color: var(--med-text-primary);
+}
+
+/* Player Details */
+.player-details {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 140px;
+}
+
+.player-disc {
+    font-size: 1.8rem;
+    animation: spinner-spin 4s infinite linear;
+    animation-play-state: paused;
+}
+
+.player-disc.playing {
+    animation-play-state: running;
+}
+
+body.era-meccan .player-disc {
+    color: var(--gold);
+}
+
+body.era-medinan .player-disc {
+    color: var(--med-accent);
+}
+
+.player-titles h4 {
+    margin: 0;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.player-titles p {
+    margin: 0;
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+/* Playback Control Group */
+.player-controls-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: inherit;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.play-pause-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+body.era-meccan .play-pause-btn {
+    background: var(--mec-accent);
+    color: var(--white);
+}
+
+body.era-medinan .play-pause-btn {
+    background: var(--med-accent);
+    color: var(--white);
+}
+
+/* Custom Interactive Progress Bar Slider */
+.player-progress-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.player-time {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+}
+
+.player-slider-container {
+    height: 6px;
+    flex: 1;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+}
+
+body.era-meccan .player-slider-container {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+body.era-medinan .player-slider-container {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.player-progress-bar {
+    height: 100%;
+    border-radius: 10px;
+    width: 0%;
+    position: absolute;
+    top: 0;
+    right: 0; /* Align right for RTL */
+}
+
+body.era-meccan .player-progress-bar {
+    background: var(--mec-accent);
+}
+
+body.era-medinan .player-progress-bar {
+    background: var(--med-accent);
+}
+
+.player-handle {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    position: absolute;
+    top: 50%;
+    transform: translate(50%, -50%); /* RTL offset */
+    right: 0%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    display: none;
+    transition: transform 0.2s ease;
+}
+
+.player-slider-container:hover .player-handle {
+    display: block;
+}
+
+/* Animated Sound Wave Visualizer */
+.audio-wave-visualizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 25px;
+}
+
+.wave-bar {
+    width: 3px;
+    height: 3px;
+    border-radius: 3px;
+    transition: height 0.3s ease;
+}
+
+body.era-meccan .wave-bar {
+    background-color: var(--mec-accent);
+}
+
+body.era-medinan .wave-bar {
+    background-color: var(--med-accent);
+}
+
+.floating-audio-player.playing .wave-bar {
+    animation: wave-bounce 1s infinite ease-in-out alternate;
+}
+
+.floating-audio-player.playing .wave-bar:nth-child(1) { animation-delay: 0.1s; }
+.floating-audio-player.playing .wave-bar:nth-child(2) { animation-delay: 0.3s; }
+.floating-audio-player.playing .wave-bar:nth-child(3) { animation-delay: 0.6s; }
+.floating-audio-player.playing .wave-bar:nth-child(4) { animation-delay: 0.2s; }
+.floating-audio-player.playing .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+.floating-audio-player.playing .wave-bar:nth-child(6) { animation-delay: 0.7s; }
+
+/* Player Action Buttons */
+.player-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: inherit;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.action-btn:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+body.era-meccan .action-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#player-speed-btn {
+    font-size: 0.7rem;
+    font-weight: 700;
+    width: 38px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   Bottom Quote Panel & Footer Layout
+   ========================================================================== */
+.quote-panel {
+    text-align: center;
+    padding: 40px 20px;
+    margin: 40px 0;
+    border-radius: 20px;
+    transition: all var(--transition-speed) var(--transition-curve);
+}
+
+body.era-meccan .quote-panel {
+    background: var(--mec-card-bg);
+    border: 1px solid var(--mec-card-border);
+}
+
+body.era-medinan .quote-panel {
+    background: var(--med-card-bg);
+    border: 1px solid var(--med-card-border);
+}
+
+.quote-content {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.quote-quote-icon {
+    font-size: 1.8rem;
+    opacity: 0.25;
+    margin-bottom: 15px;
+}
+
+body.era-meccan .quote-quote-icon {
+    color: var(--mec-accent);
+}
+
+body.era-medinan .quote-quote-icon {
+    color: var(--med-accent);
+}
+
+#marquee-text {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Footer Section */
+.app-footer {
+    text-align: center;
+    padding: 50px 20px 120px 20px; /* Space at bottom for floating player */
+    border-top: 1px solid transparent;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    transition: all var(--transition-speed) var(--transition-curve);
+}
+
+body.era-meccan .app-footer {
+    border-color: var(--mec-card-border);
+}
+
+body.era-medinan .app-footer {
+    border-color: var(--med-card-border);
+}
+
+.app-footer p {
+    margin: 0 0 10px 0;
+}
+
+.footer-sub {
+    font-size: 0.75rem;
+    max-width: 600px;
+    margin: 0 auto 15px auto !important;
+    opacity: 0.8;
+}
+
+.copyright {
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   CSS Keyframes & Micro-Animations
+   ========================================================================== */
+@keyframes sparkle-float {
+    0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.4; }
+    50% { transform: translateY(-40px) translateX(20px) scale(1.3); opacity: 0.8; }
+}
+
+@keyframes marker-pulse {
+    0% { transform: scale(1.1); opacity: 0.5; }
+    70% { transform: scale(1.7); opacity: 0; }
+    100% { transform: scale(1.1); opacity: 0; }
+}
+
+@keyframes floating-logo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes spinner-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes wave-bounce {
+    to { height: 25px; }
+}
+
+.animate-pulse {
+    animation: marker-pulse 2s infinite;
+}
+
+/* ==========================================================================
+   Responsive Media Queries (CSS Grid & Flexbox)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .brand-text h1 {
+        font-size: 2.2rem;
+    }
+    
+    .stats-bar {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+    
+    .stat-item.separator {
+        display: none;
+    }
+    
+    .timeline-node {
+        grid-template-columns: 40px 1fr;
+        gap: 20px;
+    }
+    
+    .timeline-line {
+        right: 40px;
+        transform: none;
+    }
+    
+    .timeline-marker {
+        grid-column: 1;
+    }
+    
+    .timeline-card {
+        grid-column: 2;
+    }
+    
+    .timeline-node.right-node .timeline-card {
+        grid-column: 2;
+    }
+    
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .floating-audio-player {
+        border-radius: 24px;
+        bottom: 15px;
+    }
+    
+    .player-wrapper {
+        flex-wrap: wrap;
+        padding: 15px;
+        gap: 10px;
+    }
+    
+    .player-progress-area {
+        order: 4;
+        width: 100%;
+        min-width: 100%;
+    }
+    
+    .audio-wave-visualizer {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-header {
+        flex-direction: column;
+        gap: 25px;
+        padding: 30px 20px;
+        align-items: flex-start;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .stats-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .controls-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filters-wrapper {
+        justify-content: space-between;
+    }
+    
+    .filter-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 10px 15px;
+        font-size: 0.8rem;
+    }
+    
+    .sort-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .modal-card {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .modal-body {
+        padding: 20px;
+    }
+    
+    .quranic-verses-content {
+        font-size: 1.5rem;
+    }
+    
+    .player-details {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   Full Content Mode Custom Premium Styles
+   ========================================================================== */
+.toggle-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+#full-content-toggle-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.era-meccan #full-content-toggle-btn:hover {
+    color: var(--mec-accent);
+    border-color: var(--mec-accent);
+    box-shadow: 0 0 10px var(--mec-accent-glow);
+}
+
+body.era-medinan #full-content-toggle-btn:hover {
+    color: var(--med-accent);
+    border-color: var(--med-accent);
+    box-shadow: 0 0 10px var(--med-accent-glow);
+}
+
+/* Card Wisdom Section in Timeline Card (Full Content Mode) */
+.card-wisdom-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--mec-line);
+    transition: all var(--transition-speed) var(--transition-curve);
+}
+
+body.era-medinan .card-wisdom-section {
+    border-top: 1px dashed var(--med-line);
+}
+
+.card-wisdom-title {
+    margin: 0 0 12px 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color var(--transition-speed) var(--transition-curve);
+}
+
+body.era-meccan .card-wisdom-title {
+    color: var(--gold);
+}
+
+body.era-medinan .card-wisdom-title {
+    color: var(--med-accent);
+}
+
+/* Quranic verses styling in Full Content Mode within card preview */
+.card-quran-preview .quranic-verses-content {
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    font-size: 1.5rem;
+    line-height: 2.2;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    margin-bottom: 5px;
+    transition: color var(--transition-speed) var(--transition-curve);
+}
+
+body.era-meccan .card-quran-preview .quranic-verses-content {
+    color: var(--mec-text-primary);
+}
+
+body.era-medinan .card-quran-preview .quranic-verses-content {
+    color: hsl(160, 40%, 10%);
+}
+
+.card-quran-preview .ayah-num-badge {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 5px;
+    border: 1px solid transparent;
+    transition: all var(--transition-speed) var(--transition-curve);
+}
+
+body.era-meccan .card-quran-preview .ayah-num-badge {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212, 163, 89, 0.1);
+}
+
+body.era-medinan .card-quran-preview .ayah-num-badge {
+    border-color: var(--med-accent);
+    color: var(--med-accent);
+    background: rgba(46, 117, 89, 0.1);
+}
